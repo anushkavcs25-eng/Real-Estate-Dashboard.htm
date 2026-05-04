@@ -1,0 +1,377 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Real Estate Dashboard</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial;
+        background: #f4f6f9;
+      }
+
+      /* HEADER */
+      .header {
+        background: #2c3e50;
+        color: white;
+        padding: 15px;
+        text-align: center;
+      }
+
+      /* CONTAINER */
+      .container {
+        padding: 15px;
+      }
+
+      /* FILTERS */
+      .filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      select {
+        flex: 1;
+        padding: 10px;
+      }
+
+      /* KPI */
+      .kpi-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .kpi {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+      }
+
+      .kpi h4 {
+        margin: 0;
+        color: #555;
+      }
+      .kpi p {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      /* GRID SECTIONS */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+      }
+
+      /* TABLE */
+      .table-container {
+        overflow-x: auto;
+        margin-top: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+      }
+
+      th {
+        background: #34495e;
+        color: white;
+      }
+
+      /* ALERT */
+      .alert {
+        margin-top: 20px;
+        padding: 10px;
+        background: #ffe5e5;
+        color: red;
+      }
+
+      /* FOOTER */
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        color: #777;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      <h2>🏢 Selvanayaki Amman Real Estate Dashboard</h2>
+    </div>
+
+    <div class="container">
+      <!-- FILTERS -->
+
+      <div class="filters">
+        <select id="district" onchange="filterData()">
+          <option value="All">All Districts</option>
+          <option>Erode</option>
+          <option>Coimbatore</option>
+          <option>Salem</option>
+          <option>Madurai</option>
+        </select>
+
+        <select id="type" onchange="filterData()">
+          <option value="All">All Types</option>
+          <option>Land</option>
+          <option>House</option>
+          <option>Commercial</option>
+        </select>
+      </div>
+
+      <!-- KPI -->
+
+      <div class="kpi-container">
+        <div class="kpi">
+          <h4>Total Properties</h4>
+          <p id="totalProp"></p>
+        </div>
+        <div class="kpi">
+          <h4>Total Revenue</h4>
+          <p>₹<span id="revenue"></span>L</p>
+        </div>
+        <div class="kpi">
+          <h4>Leads</h4>
+          <p id="leads"></p>
+        </div>
+        <div class="kpi">
+          <h4>Conversion</h4>
+          <p id="conversion"></p>
+        </div>
+        <div class="kpi">
+          <h4>Available Properties</h4>
+          <p id="available"></p>
+        </div>
+        <div class="kpi">
+          <h4>Sold Properties</h4>
+          <p id="sold"></p>
+        </div>
+      </div>
+
+      <!-- GRID -->
+
+      <div class="grid">
+        <div class="card contact-card">
+          <h3>📞 Contact Information</h3>
+
+          <p><strong>Owner:</strong> K.S. Velliyangiree</p>
+
+          <p>
+            <strong>📱 Phone:</strong><br />
+            <span class="highlight">98422 28869</span> | 94422 28869 <br />
+            98425 33134 | 98425 33135
+          </p>
+
+          <p>
+            <strong>📧 Email:</strong><br />
+            <a href="mailto:ks.velliyangiree46@gmail.com">
+              ks.velliyangiree46@gmail.com
+            </a>
+          </p>
+
+          <p>
+            <strong>📍 Address:</strong><br />
+            SM Lodge & Complex,<br />
+            5th Floor,<br />
+            Sathyamangalam - 638401
+          </p>
+        </div>
+        <!-- TOP AGENTS -->
+
+        <div class="card">
+          <h3>🏆 Top Agents</h3>
+          <ul id="agents"></ul>
+        </div>
+
+        <!-- MARKET INSIGHTS -->
+
+        <div class="card">
+          <h3>📊 Market Insights</h3>
+          <p>Coimbatore: High Growth 🔥</p>
+          <p>Salem: Stable Market</p>
+          <p>Erode: Moderate Demand</p>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+
+        <div class="card">
+          <h3>📌 Recent Sales</h3>
+          <ul id="activity"></ul>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+
+      <div class="table-container">
+        <table id="table">
+          <thead>
+            <tr>
+              <th>District</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Agent</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="alert" id="alertBox"></div>
+
+      <div class="footer">Last Updated: Today | Real Estate CRM System</div>
+    </div>
+
+    <script>
+      const data = [
+        {
+          district: "Erode",
+          type: "Land",
+          price: 25,
+          status: "Available",
+          agent: "Velliyangiree",
+        },
+        {
+          district: "Coimbatore",
+          type: "House",
+          price: 80,
+          status: "Sold",
+          agent: "Arun",
+        },
+        {
+          district: "Salem",
+          type: "Land",
+          price: 30,
+          status: "Available",
+          agent: "Kumar",
+        },
+        {
+          district: "Madurai",
+          type: "Commercial",
+          price: 60,
+          status: "Sold",
+          agent: "Vijay",
+        },
+        {
+          district: "Tiruppur",
+          type: "Land",
+          price: 50,
+          status: "Available",
+          agent: "krishnan",
+        },
+        {
+          district: "Erode",
+          type: "House",
+          price: 45,
+          status: "Sold",
+          agent: "Tharanish",
+        },
+      ];
+
+      function filterData() {
+        let d = document.getElementById("district").value;
+        let t = document.getElementById("type").value;
+
+        let filtered = data.filter(
+          (x) =>
+            (d === "All" || x.district === d) && (t === "All" || x.type === t),
+        );
+
+        updateAll(filtered);
+      }
+
+      function updateAll(list) {
+        updateTable(list);
+        updateKPI(list);
+        updateAgents(list);
+        updateActivity(list);
+        updateAlert(list);
+      }
+
+      function updateTable(list) {
+        let body = "";
+        list.forEach((x) => {
+          body += `<tr>
+<td>${x.district}</td>
+<td>${x.type}</td>
+<td>₹${x.price}L</td>
+<td>${x.status}</td>
+<td>${x.agent}</td>
+</tr>`;
+        });
+        document.querySelector("#table tbody").innerHTML = body;
+      }
+
+      function updateKPI(list) {
+        let total = list.length;
+        let revenue = list.reduce((s, x) => s + x.price, 0);
+        let sold = list.filter((x) => x.status === "Sold").length;
+        let available = list.filter((x) => x.status === "Available").length;
+        let conversion = total ? Math.round((sold / total) * 100) : 0;
+
+        document.getElementById("totalProp").innerText = total;
+        document.getElementById("revenue").innerText = revenue;
+        document.getElementById("leads").innerText = total * 3;
+        document.getElementById("conversion").innerText = conversion + "%";
+        document.getElementById("available").innerText = available;
+        document.getElementById("sold").innerText = sold;
+      }
+
+      function updateAgents(list) {
+        let count = {};
+        list.forEach((x) => {
+          count[x.agent] = (count[x.agent] || 0) + 1;
+        });
+
+        let html = "";
+        for (let a in count) {
+          html += `<li>${a} - ${count[a]} deals</li>`;
+        }
+        document.getElementById("agents").innerHTML = html;
+      }
+
+      function updateActivity(list) {
+        let html = "";
+        list.slice(0, 3).forEach((x) => {
+          html += `<li>${x.type} sold in ${x.district}</li>`;
+        });
+        document.getElementById("activity").innerHTML = html;
+      }
+
+      function updateAlert(list) {
+        let alert = document.getElementById("alertBox");
+
+        if (list.length === 0) alert.innerText = "⚠ No Data Found";
+        else if (list.some((x) => x.district === "Coimbatore"))
+          alert.innerText = "🔥 High Demand in Coimbatore";
+        else alert.innerText = "✔ Market Stable";
+      }
+      filterData();
+    </script>
+  </body>
+</html>
